@@ -84,9 +84,8 @@ full-text archive of the U.S. National Library of Medicine. Each image keeps the
 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 50 | 48 |
 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | 5 | 5 |
 
-The licenses are the ones recorded in `licenses.csv` of the PMC-PaIR dataset. For each of these images, that file also
-records: "Automatic caption/XML screening and article metadata extraction; no individual visual or legal clearance is
-implied."
+The 55 displayed images and their credits were checked against [PMC-PaIR 2.0.1](https://doi.org/10.5281/zenodo.25866593).
+The v1 `licenses.csv` is a historical file with known errors. See [Licensing](LICENSING.md) for reuse guidance.
 
 The figures show each image whole, in a framed box, with labels and tags outside the image. `image_credits.csv` records
 for each placement whether the image was downscaled (`downscaled`) and whether its colors were converted to sRGB

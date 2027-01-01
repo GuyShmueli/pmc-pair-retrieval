@@ -5,7 +5,8 @@ Different terms apply to different files of this repository. Every file belongs 
 | Class | Paths | Terms |
 |---|---|---|
 | Code, documentation and configuration | `pmc_pair_retrieval/**`, `configs/**`, `README.md`, `LICENSE`, `LICENSING.md`, `CITATION.cff`, `SHA256SUMS`, `WEIGHTS_SHA256SUMS`, `requirements.txt`, `environment.yml`, `.gitattributes`, `.gitignore` | MIT license in [`LICENSE`](LICENSE) |
-| Data files and results | `data/**`, `results/results.json`, `results/results.md`, `results/multiseed/**`, `results/per_query/**`, `results/rankings/**`, `results/figures/captions.tex`, `results/figures/figure_pages.tex`, `results/figures/manifest.json`, `results/figures/source_data/examples.csv`, `results/figures/source_data/overall_metrics.csv`, `results/figures/source_data/paired_differences.csv`, `results/figures/source_data/per_query.csv`, `results/figures/source_data/per_query_change.csv`, `results/figures/source_data/subgroups.csv` | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0) |
+| Data files and results | `data/**`, `results/controls_v1.csv`, `results/results.json`, `results/results.md`, `results/multiseed/**`, `results/per_query/**`, `results/rankings/**`, `results/figures/captions.tex`, `results/figures/figure_pages.tex`, `results/figures/manifest.json`, `results/figures/source_data/examples.csv`, `results/figures/source_data/overall_metrics.csv`, `results/figures/source_data/paired_differences.csv`, `results/figures/source_data/per_query.csv`, `results/figures/source_data/per_query_change.csv`, `results/figures/source_data/subgroups.csv` | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0) |
+| Revised results | `results/recall_v2.0.0.csv` | CC BY 4.0 for measurements. Incorporated dataset content retains [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Weights | `weights/**` | MIT license in [`weights/LICENSE`](weights/LICENSE), which keeps Microsoft's notice for BiomedCLIP |
 | Third-party material | `results/figures/*.pdf`, `results/figures/image_references.tex`, `results/figures/source_data/image_credits.csv`, `THIRD_PARTY_NOTICES.md` | The terms recorded for each item. See "Third-party material" |
 
@@ -19,13 +20,17 @@ third-party material. The weights have their own MIT license file, `weights/LICE
 
 ## Data files and results
 
-The data files and the results are released under the Creative Commons Attribution 4.0 International license, to the
+The original v1 data files and experimental results are released under the Creative Commons Attribution 4.0 International license, to the
 extent that the authors hold copyright or similar rights in them. Legal code:
 https://creativecommons.org/licenses/by/4.0/legalcode
 
 Attribute the PMC-PaIR dataset and its authors as listed in [`CITATION.cff`](CITATION.cff), and indicate any
-modifications, as the license requires. `data/article_disjoint_split.json` is identical to `image_splits.json` in the
-`pmc-pair-pipeline` repository, which carries the same terms.
+modifications, as the license requires. The bundled split belongs to [version 1](https://doi.org/10.5281/zenodo.23439169).
+
+The revised counts summarize [version 2.0.0](https://doi.org/10.5281/zenodo.25449144) results for the test queries.
+The complete [PMC-PaIR 2.0.1](https://doi.org/10.5281/zenodo.25866593) collection, including its images and captions,
+is licensed under CC BY-NC-SA 4.0. Credit Guy Shmueli and Tom Hope, identify the edition and describe any changes.
+For images and captions follow `attribution.csv` and `LICENSE.md` in that deposit.
 
 ## Weights
 
@@ -38,15 +43,14 @@ BiomedCLIP, and `weights/LICENSE` keeps Microsoft's copyright and license notice
 for copies and substantial portions. `THIRD_PARTY_NOTICES.md` also quotes the statements on use that Microsoft gives for
 pretrained BiomedCLIP.
 
-The weights were fine-tuned on training images of the PMC-PaIR dataset. These images are not in this repository and
-keep their own terms, which the dataset's `licenses.csv` records for each image. The dataset's `withheld.csv` lists the
-images whose files are not distributed, with reasons. The MIT license covers the weights to the extent of the authors'
+The weights were fine-tuned on the PMC-PaIR v1 training split. Its `withheld.csv` records the files withheld from
+the original distribution. The MIT license covers the weights to the extent of the authors'
 rights and grants no rights in the training images.
 
 ## Third-party material
 
-The images and captions of the PMC-PaIR dataset are not in this repository. Each keeps the terms recorded for it in
-`licenses.csv` of the dataset.
+The v1 `licenses.csv` contains errors, including omitted noncommercial conditions. Its historical flags and the
+figure selection flags do not establish permission for new uses. Consult the applicable deposit and source credits.
 
 The six `results/figures/retrieval_example_*.pdf` files reproduce 55 of these images. Each image keeps the license
 recorded for it in `results/figures/source_data/image_credits.csv`. All eight PDF files in `results/figures/` embed

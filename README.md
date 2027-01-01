@@ -10,7 +10,11 @@ Dataset construction is documented in the companion
 <!-- BEGIN release-status -->
 ## Data and weights
 
-The dataset is available from Zenodo: https://doi.org/10.5281/zenodo.23439169
+**Retrieval software 1.1.0.** Training, evaluation, figures and the 8,096-query benchmark use
+[PMC-PaIR v1](https://doi.org/10.5281/zenodo.23439169). Use [the saved-results analysis](#manuscript-analyses)
+for the separate 8,078-query comparison on [2.0.0](https://doi.org/10.5281/zenodo.25449144).
+[PMC-PaIR 2.0.1](https://doi.org/10.5281/zenodo.25866593) has the same scientific inputs.
+Keep the v1 model files, split and training cache with v1 data.
 
 The two seed-42 fine-tuned checkpoints are available as attachments to
 [release v1.0.3](https://github.com/GuyShmueli/pmc-pair-retrieval/releases/tag/v1.0.3).
@@ -32,15 +36,52 @@ of memory. Split generation, saved-results reports and figures run on a CPU.
 Keep the pinned versions and configuration settings when reproducing results. Transitive dependencies
 are resolved at installation time and are not fully pinned.
 
+## Manuscript analyses
+
+From the repository root, run the following on CPU after installation. The first command uses
+only NumPy and the supplied results. The optional second command also checks the revised query
+roster and computes the category and label analyses using the indicated dataset files.
+
+```bash
+python -m pmc_pair_retrieval.validation
+python -m pmc_pair_retrieval.validation --v1-data "$DATA_DIR" --revised-data "$REVISED_DIR"
+```
+
+* **Table 9 (v1).** The existing [per-query results](results/figures/source_data/per_query.csv)
+  give Recall@10, Hit@10 and first-positive ranks for 8,096 queries. The script also calculates
+  MRR and the median ranks. The 95% intervals use 5,000 paired resamples of the 1,335 article
+  groups with seed 1406745469314695659. Each draw repeats all queries in every sampled group.
+* **Table 10 (v1, selected rows).** [Saved control outcomes](results/controls_v1.csv) give per-query
+  Recall@10 from the original embeddings. They cover retaining indirect links as nonrelevant
+  candidates in both tasks and using the multimodal checkpoint for image-only search. The
+  query itself is always excluded. Other Table 10 experiments require separate predictions.
+* **Figure 5 and label overlap (v1).** Set `DATA_DIR` to the v1 folder with `image_pairs.json` and
+  `image_labels.jsonl`. The script checks the Hit@10 gains for categories with at least 30 queries,
+  relates them to training frequency using Spearman correlation and averages them across categories.
+  For the 88 displayed tests it checks Benjamini–Hochberg significance at 0.05 using two-sided
+  bootstrap tails with a plus-one correction. This is an independent check of the reported counts.
+  A label match shares a non-`other` label in each of modality, anatomy and diagnosis.
+  The output distinguishes matches among all ten positions from matches among unrecorded pairs.
+* **Usage Notes (2.0.0).** [Saved counts](results/recall_v2.0.0.csv) give the number of direct positives
+  and how many appeared in the first ten eligible positions for each query. The gallery excludes
+  the query and indirect-only links. Mean Recall@10 for pretrained and seed-42 models is 14.62%
+  and 19.84% for image-only (`i2i`, epoch 5), and 20.53% and 31.69% for image plus oracle pair
+  descriptions (`it`, epoch 27). Set `REVISED_DIR` to a 2.0.1 or 2.0.0 directory containing
+  `article_disjoint_split.json` and `image_pairs.json`. The script verifies both files and matches
+  the test IDs and direct-positive counts. This comparison uses saved measurements. The v1
+  weights and commands below reproduce a different experiment.
+
 ## Data
 
-Download the dataset files into a new directory when the record is available, verify the checksums,
+Download all v1 dataset files into a new directory, verify the checksums,
 and extract the four image archives:
 
 ```bash
 export DATA_DIR=/path/to/pmc-pair
 (
+  set -eu
   cd "$DATA_DIR"
+  echo "b2771a4b5acd5688eca9538d2c0ed0a8e086f5fa0c222474fd2a67117d8bb2d3  SHA256SUMS.txt" | sha256sum -c -
   sha256sum -c SHA256SUMS.txt
   for part in 001 002 003 004; do
     unzip -q -n "images_captions_${part}.zip" -d .
@@ -60,8 +101,8 @@ DATA_DIR/
 ```
 
 The pair file contains 86,144 pairs linking 86,893 images from 56,013 articles. Each image ID begins
-with the PMCID digits of its source article. Images and captions retain the terms recorded in
-`licenses.csv`. See the dataset's `LICENSE.txt` for the scope of its license.
+with the PMCID digits of its source article. The historical `licenses.csv` contains errors. See
+[Licensing](LICENSING.md) before reusing any source material.
 
 ### Withheld images
 
@@ -233,8 +274,7 @@ for BiomedCLIP, from which the weights are fine-tuned.
 
 The weights were fine-tuned from BiomedCLIP (see [Pretrained model](#pretrained-model)) on the
 training split of the [PMC-PaIR dataset](https://doi.org/10.5281/zenodo.23439169). The training
-images come from PubMed Central open-access articles and keep their own terms, which the dataset's
-`licenses.csv` records for each image. The dataset's `withheld.csv` lists the images whose files are
+images come from PubMed Central open-access articles. The original dataset's `withheld.csv` lists the images whose files are
 not distributed, with reasons. The MIT license covers the weights to the extent of the authors'
 rights and grants no rights in the training images.
 
@@ -413,8 +453,8 @@ separately with `sha256sum -c WEIGHTS_SHA256SUMS`.
 ## License
 
 The code, documentation and configuration are MIT-licensed under [`LICENSE`](LICENSE). The data
-files in `data/` and the results in `results/` are released under CC BY 4.0, except the
-third-party material. The fine-tuned weights are released under the MIT license in
+files in `data/` and original measurements in `results/` are under CC BY 4.0 to the extent of
+the authors' rights. Revised dataset content is covered by CC BY-NC-SA 4.0. The fine-tuned weights are released under the MIT license in
 [`weights/LICENSE`](weights/LICENSE), which also keeps Microsoft's notice for BiomedCLIP.
 [`LICENSING.md`](LICENSING.md) defines the paths of each class. Third-party material retains the
 terms recorded in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
@@ -423,6 +463,7 @@ terms recorded in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 Please cite this software, the PMC-PaIR dataset and Data Descriptor, and BiomedCLIP. Cite the
 dataset construction pipeline if you use it. Bibliographic details are in [`CITATION.cff`](CITATION.cff).
+The [previous retrieval archive](https://doi.org/10.5281/zenodo.24305019) preserves software v1.0.3.
 
 ## Repository layout
 
@@ -432,6 +473,7 @@ dataset construction pipeline if you use it. Bibliographic details are in [`CITA
 | `configs/` | Training and evaluation settings |
 | `data/` | Split, cached negatives, pixel hashes and figure inputs |
 | `weights/` | Checkpoint sidecars, the weights' license and separately downloaded weight files |
+| `results/controls_v1.csv`, `results/recall_v2.0.0.csv` | Saved outcomes for the manuscript analyses |
 | `results/per_query/`, `results/rankings/` | Per-query metrics and top-10 retrieval lists |
 | `results/multiseed/` | Three-seed reports and training/evaluation records |
 | `results/figures/` | Figure PDFs, captions and source-data tables |

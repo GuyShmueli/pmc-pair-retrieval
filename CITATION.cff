@@ -2,19 +2,20 @@ cff-version: "1.2.0"
 message: >-
   Please cite this software, the PMC-PaIR dataset, the PMC-PaIR Data Descriptor,
   BiomedCLIP and, if you use it, the PMC-PaIR dataset construction pipeline, as
-  listed under references. The code, documentation and configuration are
-  released under the MIT license, and the data files and results under
-  CC BY 4.0. LICENSING.md lists the paths of each class and the terms of the
-  weights and of third-party material.
+  listed under references. Cite the dataset edition used. The MIT license
+  covers the software. See LICENSING.md for data, results and third-party terms.
 title: "BiomedCLIP image retrieval on PMC-PaIR"
 type: software
-version: "1.0.3"
+version: "1.1.0"
+repository-code: "https://github.com/GuyShmueli/pmc-pair-retrieval"
 license: MIT
 authors:
   - family-names: Shmueli
     given-names: Guy
+    affiliation: School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel
   - family-names: Hope
     given-names: Tom
+    affiliation: School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel and Allen Institute for AI, Seattle, WA, USA
 keywords:
   - medical imaging
   - image retrieval
@@ -29,8 +30,28 @@ references:
         given-names: Guy
       - family-names: Hope
         given-names: Tom
-    # Reserved DOI: it resolves once the dataset record is published (README.md, Release status).
+    version: "1"
     doi: "10.5281/zenodo.23439169"
+  - type: data
+    title: "PMC-PaIR: Clinically similar medical image pairs from PubMed Central case reports"
+    authors:
+      - family-names: Shmueli
+        given-names: Guy
+      - family-names: Hope
+        given-names: Tom
+    version: "2.0.0"
+    doi: "10.5281/zenodo.25449144"
+    license: CC-BY-NC-SA-4.0
+  - type: data
+    title: "PMC-PaIR: Clinically similar medical image pairs from PubMed Central case reports"
+    authors:
+      - family-names: Shmueli
+        given-names: Guy
+      - family-names: Hope
+        given-names: Tom
+    version: "2.0.1"
+    doi: "10.5281/zenodo.25866593"
+    license: CC-BY-NC-SA-4.0
   - type: article
     title: >-
       A dataset of clinically similar image pairs from citation-linked case reports for medical image retrieval
@@ -41,8 +62,11 @@ references:
         given-names: Keno K.
       - family-names: Hope
         given-names: Tom
+    doi: "10.48550/arXiv.2611.31465"
   - type: software
     title: "PMC-PaIR dataset construction pipeline"
+    version: "1.1.1"
+    doi: "10.5281/zenodo.25869201"
     authors:
       - family-names: Shmueli
         given-names: Guy
